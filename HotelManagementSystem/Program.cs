@@ -1,4 +1,6 @@
+using HotelManagementSystem.Data;
 using HotelManagementSystem.Forms;
+using HotelManagementSystem.Helpers;
 
 namespace HotelManagementSystem;
 
@@ -8,7 +10,11 @@ static class Program
     static void Main()
     {
         ApplicationConfiguration.Initialize();
-        // Adım 3'te MainForm gerçek navigasyon ve servislerle doldurulacak.
+
+        var store = new HotelStore();
+        SeedData.Load(store);
+
+        // Adım 3'te MainForm servislerle bağlanacak; store şimdilik seed için hazır.
         Application.Run(new MainForm());
     }
 }
