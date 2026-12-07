@@ -1,6 +1,8 @@
 using HotelManagementSystem.Data;
 using HotelManagementSystem.Forms;
 using HotelManagementSystem.Helpers;
+using HotelManagementSystem.Interfaces;
+using HotelManagementSystem.Services;
 
 namespace HotelManagementSystem;
 
@@ -14,7 +16,9 @@ static class Program
         var store = new HotelStore();
         SeedData.Load(store);
 
-        // Adım 3'te MainForm servislerle bağlanacak; store şimdilik seed için hazır.
-        Application.Run(new MainForm());
+        IRoomService roomService = new RoomService(store);
+        ICustomerService customerService = new CustomerService(store);
+
+        Application.Run(new MainForm(roomService, customerService));
     }
 }
