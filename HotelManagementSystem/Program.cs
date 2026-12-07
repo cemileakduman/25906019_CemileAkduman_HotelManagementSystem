@@ -2,6 +2,7 @@ using HotelManagementSystem.Data;
 using HotelManagementSystem.Forms;
 using HotelManagementSystem.Helpers;
 using HotelManagementSystem.Interfaces;
+using HotelManagementSystem.Pricing;
 using HotelManagementSystem.Services;
 
 namespace HotelManagementSystem;
@@ -16,9 +17,18 @@ static class Program
         var store = new HotelStore();
         SeedData.Load(store);
 
+        IPricingStrategy pricingStrategy = new StandardPricingStrategy();
         IRoomService roomService = new RoomService(store);
         ICustomerService customerService = new CustomerService(store);
+        IReservationService reservationService = new ReservationService(store, pricingStrategy);
+        IStayService stayService = new StayService(store);
+        IPaymentService paymentService = new PaymentService(store);
 
-        Application.Run(new MainForm(roomService, customerService));
+        Application.Run(new MainForm(
+            roomService,
+            customerService,
+            reservationService,
+            stayService,
+            paymentService));
     }
 }

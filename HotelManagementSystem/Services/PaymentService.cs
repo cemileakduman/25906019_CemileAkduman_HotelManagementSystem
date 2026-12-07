@@ -34,9 +34,8 @@ public class PaymentService : IPaymentService
         if (stayId.HasValue && _store.FindStay(stayId.Value) is null)
             throw new ArgumentException("Konaklama bulunamadı.", nameof(stayId));
 
-        var totalAmount = ResolveLinkedTotal(reservationId, stayId);
-        var paidBefore = GetTotalPaid(reservationId, stayId);
-        var paidAfter = paidBefore + amount;
+        var totalAmount = GetBillTotal(reservationId, stayId);
+        var paidAfter = GetTotalPaid(reservationId, stayId) + amount;
         var status = ResolveStatus(totalAmount, paidAfter);
 
         var payment = new Payment(
@@ -52,42 +51,63 @@ public class PaymentService : IPaymentService
         return payment;
     }
 
-    public decimal GetTotalPaid(int? reservationId = null, int? stayId = null) =>
-        MatchingPayments(reservationId, stayId).Sum(p => p.Amount);
-
-    public decimal GetRemainingAmount(decimal totalAmount, int? reservationId = null, int? stayId = null)
+    public decimal GetBillTotal(int? reservationId = null, int? stayId = null)
     {
-        if (totalAmount < 0)
-            throw new ArgumentOutOfRangeException(nameof(totalAmount), "Toplam tutar negatif olamaz.");
+        if (reservationId is null && stayId is null)
+            throw new ArgumentException("ReservationId veya StayId zorunludur.");
 
-        var remaining = totalAmount - GetTotalPaid(reservationId, stayId);
-        return remaining < 0 ? 0 : remaining;
-    }
-
-    public PaymentStatus ResolvePaymentStatus(decimal totalAmount, int? reservationId = null, int? stayId = null) =>
-        ResolveStatus(totalAmount, GetTotalPaid(reservationId, stayId));
-
-    private IEnumerable<Payment> MatchingPayments(int? reservationId, int? stayId)
-    {
-        return _store.Payments.Where(p =>
-            (reservationId.HasValue && p.ReservationId == reservationId) ||
-            (stayId.HasValue && p.StayId == stayId));
-    }
-
-    private decimal ResolveLinkedTotal(int? reservationId, int? stayId)
-    {
         if (reservationId.HasValue)
         {
-            var reservation = _store.FindReservation(reservationId.Value)!;
+            var reservation = _store.FindReservation(reservationId.Value)
+                ?? throw new InvalidOperationException("Rezervasyon bulunamadı.");
             var extra = _store.Stays
                 .Where(s => s.ReservationId == reservationId.Value)
                 .Sum(s => s.ExtraCharges);
             return reservation.TotalAmount + extra;
         }
 
-        var stay = _store.FindStay(stayId!.Value)!;
+        var stay = _store.FindStay(stayId!.Value)
+            ?? throw new InvalidOperationException("Konaklama bulunamadı.");
         var linked = _store.FindReservation(stay.ReservationId);
         return (linked?.TotalAmount ?? 0m) + stay.ExtraCharges;
+    }
+
+    public decimal GetTotalPaid(int? reservationId = null, int? stayId = null) =>
+        MatchingPayments(reservationId, stayId).Sum(p => p.Amount);
+
+    public decimal GetRemainingAmount(int? reservationId = null, int? stayId = null)
+    {
+        var remaining = GetBillTotal(reservationId, stayId) - GetTotalPaid(reservationId, stayId);
+        return remaining < 0 ? 0 : remaining;
+    }
+
+    public PaymentStatus ResolvePaymentStatus(int? reservationId = null, int? stayId = null) =>
+        ResolveStatus(GetBillTotal(reservationId, stayId), GetTotalPaid(reservationId, stayId));
+
+    private IEnumerable<Payment> MatchingPayments(int? reservationId, int? stayId)
+    {
+        if (reservationId.HasValue && stayId.HasValue)
+        {
+            return _store.Payments.Where(p =>
+                p.ReservationId == reservationId || p.StayId == stayId);
+        }
+
+        if (reservationId.HasValue)
+        {
+            var stayIds = _store.Stays
+                .Where(s => s.ReservationId == reservationId.Value)
+                .Select(s => s.StayId)
+                .ToHashSet();
+
+            return _store.Payments.Where(p =>
+                p.ReservationId == reservationId ||
+                (p.StayId.HasValue && stayIds.Contains(p.StayId.Value)));
+        }
+
+        var stay = _store.FindStay(stayId!.Value);
+        return _store.Payments.Where(p =>
+            p.StayId == stayId ||
+            (stay is not null && p.ReservationId == stay.ReservationId));
     }
 
     private static PaymentStatus ResolveStatus(decimal totalAmount, decimal paidAmount)

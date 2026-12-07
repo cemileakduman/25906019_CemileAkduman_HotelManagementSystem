@@ -29,3 +29,19 @@ Seçili müşterinin rezervasyon ve konaklama geçmişinin alt grid’de göster
 
 ### 06_silme_engeli.png — Silme engeli
 Aktif rezervasyon/konaklama veya bağlı kayıt nedeniyle silme işleminin servis tarafından reddedilmesi ve kullanıcıya uyarı.
+
+## Adım 4
+
+> Görseller bu adımda alınmadı; sonda toplu eklenecek.
+
+### 07_rezervasyon.png — Rezervasyon
+Müşteri seçimi, tarih/konuk, müsait oda listesi, `CalculatePreview` ile ücret önizlemesi, oluşturma ve iptal.
+
+### 08_checkin_checkout.png — Check-in / Check-out
+Confirmed rezervasyondan check-in; aktif konaklamada ek ücret ve check-out; oda Available/Maintenance seçimi.
+
+### 09_odeme.png — Ödeme
+Rezervasyon/konaklama hedefi için ödeme kaydı; toplam, ödenen, kalan ve PaymentStatus.
+
+### 10_iptal_engeli.png — İptal engeli
+Check-in yapılmış rezervasyonun iptalinin servis tarafından reddedilmesi.

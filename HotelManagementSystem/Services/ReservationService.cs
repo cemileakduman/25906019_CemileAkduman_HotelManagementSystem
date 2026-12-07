@@ -19,6 +19,28 @@ public class ReservationService : IReservationService
     public IReadOnlyList<Reservation> GetReservations() => _store.Reservations;
     public Reservation? GetReservation(int reservationId) => _store.FindReservation(reservationId);
 
+    public IReadOnlyList<Room> GetAvailableRooms(DateTime checkIn, DateTime checkOut, int guestCount)
+    {
+        if (checkOut.Date <= checkIn.Date)
+            throw new ArgumentException("Çıkış tarihi giriş tarihinden sonra olmalıdır.");
+        if (guestCount <= 0)
+            throw new ArgumentOutOfRangeException(nameof(guestCount), "Konuk sayısı 0'dan büyük olmalıdır.");
+
+        return _store.Rooms
+            .Where(r => r.Status != RoomStatus.Maintenance)
+            .Where(r => r.Capacity >= guestCount)
+            .Where(r => !HasOverlap(r.RoomId, checkIn, checkOut, excludeReservationId: null))
+            .OrderBy(r => r.RoomNumber)
+            .ToList();
+    }
+
+    public decimal CalculatePreview(int roomId, DateTime checkIn, DateTime checkOut)
+    {
+        var room = _store.FindRoom(roomId)
+            ?? throw new ArgumentException("Oda bulunamadı.", nameof(roomId));
+        return _pricingStrategy.Calculate(room, checkIn, checkOut);
+    }
+
     public Reservation CreateReservation(int customerId, int roomId, DateTime checkIn, DateTime checkOut, int guestCount)
     {
         if (checkOut.Date <= checkIn.Date)

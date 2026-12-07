@@ -26,3 +26,14 @@ Bu adımda yalnızca `HotelStore`, interface’ler, pricing ve servis katmanı e
 | `04_musteri.png` | Müşteri Yönetimi (4.2) | Seed müşteriler; arama kutusu; GetDisplayInfo sütunu | — |
 | `05_musteri_gecmisi.png` | Müşteri geçmişi (4.2) | Aktif rezervasyonu olan müşteri seçili; alt grid’de rezervasyon satırları | — |
 | `06_silme_engeli.png` | Silme engeli uyarısı (4.1 / 4.2) | Aktif rezervasyonlu müşteri veya oda / bağlı tür silinmeye çalışılır; MessageBox uyarısı | `Silme engeli` başlıklı uyarı |
+
+## Adım 4 — Rezervasyon, check-in/out ve ödeme
+
+> Not: Bu adımda ekran görüntüleri henüz alınmadı; görseller proje sonunda toplu alınacak.
+
+| Dosya adı | Ekran / şartname | Beklenen veri/durum | Mesaj |
+|-----------|------------------|---------------------|-------|
+| `07_rezervasyon.png` | Rezervasyon (4.3) | Müşteri ComboBox (`GetDisplayInfo`), müsait odalar, ücret önizleme, rezervasyon listesi | Başarılı oluşturma veya iş kuralı hatası |
+| `08_checkin_checkout.png` | Check-in / Check-out (4.4) | Confirmed listesi + aktif Stay; ek ücret ve check-out özeti | Check-in/out başarı veya uyarı |
+| `09_odeme.png` | Ödeme (4.5) | Hedef seçimi, tutar/yöntem/tarih, toplam-ödenen-kalan | Ödeme kaydı / tutar &lt; 0 reddi |
+| `10_iptal_engeli.png` | Rezervasyon iptal engeli (4.3) | CheckedIn rezervasyon iptali denemesi | `İptal engeli` MessageBox |
