@@ -11,13 +11,19 @@ public class MainForm : Form
         ICustomerService customerService,
         IReservationService reservationService,
         IStayService stayService,
-        IPaymentService paymentService)
+        IPaymentService paymentService,
+        IDashboardService dashboardService,
+        IReportService reportService,
+        IDataChangeNotifier changeNotifier)
     {
         ArgumentNullException.ThrowIfNull(roomService);
         ArgumentNullException.ThrowIfNull(customerService);
         ArgumentNullException.ThrowIfNull(reservationService);
         ArgumentNullException.ThrowIfNull(stayService);
         ArgumentNullException.ThrowIfNull(paymentService);
+        ArgumentNullException.ThrowIfNull(dashboardService);
+        ArgumentNullException.ThrowIfNull(reportService);
+        ArgumentNullException.ThrowIfNull(changeNotifier);
 
         Text = "Otel Rezervasyon ve Yönetim Sistemi";
         StartPosition = FormStartPosition.CenterScreen;
@@ -26,7 +32,7 @@ public class MainForm : Form
         MinimumSize = new Size(900, 600);
 
         _tabs.Dock = DockStyle.Fill;
-        _tabs.TabPages.Add(CreateTab("Dashboard", new DashboardPlaceholderControl()));
+        _tabs.TabPages.Add(CreateTab("Dashboard", new DashboardControl(dashboardService, changeNotifier)));
         _tabs.TabPages.Add(CreateTab("Oda Türleri", new RoomTypeManagementControl(roomService)));
         _tabs.TabPages.Add(CreateTab("Odalar", new RoomManagementControl(roomService)));
         _tabs.TabPages.Add(CreateTab("Müşteriler", new CustomerManagementControl(customerService)));
@@ -39,6 +45,7 @@ public class MainForm : Form
         _tabs.TabPages.Add(CreateTab(
             "Ödeme",
             new PaymentControl(paymentService, reservationService, stayService, customerService)));
+        _tabs.TabPages.Add(CreateTab("Raporlama", new ReportControl(reportService)));
 
         Controls.Add(_tabs);
     }

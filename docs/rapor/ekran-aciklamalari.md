@@ -13,7 +13,7 @@ Bu adımda ekran görüntüsü yok (depo + servis katmanı; UI yok).
 ## Adım 3
 
 ### 01_ana_sayfa.png — Ana sayfa / navigasyon
-TabControl ile modüller arası gezinme. Dashboard bu adımda yer tutucu metin gösterir; sayılar Adım 5’te eklenecektir.
+TabControl ile modüller arası gezinme. Dashboard sekmesi canlı metrikleri gösterir.
 
 ### 02_oda_yonetimi.png — Oda yönetimi
 Oda listesi, arama, durum/tür filtresi ve sıralama. CRUD işlemleri `IRoomService` üzerinden yapılır.
@@ -45,3 +45,19 @@ Rezervasyon/konaklama hedefi için ödeme kaydı; toplam, ödenen, kalan ve Paym
 
 ### 10_iptal_engeli.png — İptal engeli
 Check-in yapılmış rezervasyonun iptalinin servis tarafından reddedilmesi.
+
+## Adım 5
+
+> Görseller bu adımda alınmadı; sonda toplu eklenecek.
+
+### 11_dashboard.png — Dashboard
+Toplam/müsait/dolu oda, müşteri, aktif rezervasyon, bugünkü giriş-çıkış; `IDashboardService` + `IDataChangeNotifier`.
+
+### 12_rapor_tarih_araligi.png — Tarih aralığı rezervasyonları
+Seçilen tarih aralığında giriş yapan rezervasyonlar; LINQ filtre ve sıralama.
+
+### 13_rapor_doluluk.png — Oda doluluk özeti
+Oda durumuna göre `GroupBy`; adet ve yüzde oran.
+
+### 14_rapor_tur_gelir.png — Tür dağılımı ve gelir
+Oda türüne göre oda/rezervasyon sayısı ve toplam gelir (`GroupBy`).

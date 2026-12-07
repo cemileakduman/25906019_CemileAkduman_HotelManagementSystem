@@ -1,11 +1,12 @@
+using HotelManagementSystem.Interfaces;
 using HotelManagementSystem.Models;
 
 namespace HotelManagementSystem.Data;
 
 /// <summary>
-/// Bellek içi koleksiyon deposu. UI olay yayıncısı yalnızca buradadır (DataChanged).
+/// Bellek içi koleksiyon deposu. DataChanged kaynağı buradadır; UI IDataChangeNotifier görür.
 /// </summary>
-public class HotelStore
+public class HotelStore : IDataChangeNotifier
 {
     private readonly List<RoomType> _roomTypes = new();
     private readonly List<Room> _rooms = new();

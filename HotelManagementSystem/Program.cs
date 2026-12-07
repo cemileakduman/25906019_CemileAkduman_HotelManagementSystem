@@ -17,18 +17,24 @@ static class Program
         var store = new HotelStore();
         SeedData.Load(store);
 
+        IDataChangeNotifier changeNotifier = store;
         IPricingStrategy pricingStrategy = new StandardPricingStrategy();
         IRoomService roomService = new RoomService(store);
         ICustomerService customerService = new CustomerService(store);
         IReservationService reservationService = new ReservationService(store, pricingStrategy);
         IStayService stayService = new StayService(store);
         IPaymentService paymentService = new PaymentService(store);
+        IDashboardService dashboardService = new DashboardService(store);
+        IReportService reportService = new ReportService(store);
 
         Application.Run(new MainForm(
             roomService,
             customerService,
             reservationService,
             stayService,
-            paymentService));
+            paymentService,
+            dashboardService,
+            reportService,
+            changeNotifier));
     }
 }

@@ -1,3 +1,4 @@
+using HotelManagementSystem.Helpers;
 using HotelManagementSystem.Interfaces;
 using HotelManagementSystem.Models;
 
@@ -17,6 +18,8 @@ public class ReservationControl : UserControl
     private readonly Label _lblPreview = new();
     private readonly DataGridView _grid = new();
     private readonly TextBox _txtSearch = new();
+    private readonly ComboBox _cmbStatusFilter = new();
+    private readonly ComboBox _cmbSort = new();
 
     public ReservationControl(
         IReservationService reservationService,
@@ -86,9 +89,31 @@ public class ReservationControl : UserControl
 
         var listTop = new Panel { Dock = DockStyle.Top, Height = 40, Padding = new Padding(8) };
         listTop.Controls.Add(new Label { Text = "Ara:", Location = new Point(8, 10), AutoSize = true });
-        _txtSearch.SetBounds(48, 6, 200, 23);
+        _txtSearch.SetBounds(48, 6, 160, 23);
         _txtSearch.TextChanged += (_, _) => LoadReservations();
         listTop.Controls.Add(_txtSearch);
+
+        listTop.Controls.Add(new Label { Text = "Durum:", Location = new Point(220, 10), AutoSize = true });
+        _cmbStatusFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+        _cmbStatusFilter.Items.Add("Tümü");
+        _cmbStatusFilter.Items.AddRange(Enum.GetNames<ReservationStatus>());
+        _cmbStatusFilter.SelectedIndex = 0;
+        _cmbStatusFilter.SetBounds(270, 6, 120, 23);
+        _cmbStatusFilter.SelectedIndexChanged += (_, _) => LoadReservations();
+        listTop.Controls.Add(_cmbStatusFilter);
+
+        listTop.Controls.Add(new Label { Text = "Sırala:", Location = new Point(410, 10), AutoSize = true });
+        _cmbSort.DropDownStyle = ComboBoxStyle.DropDownList;
+        _cmbSort.Items.AddRange([
+            "Giriş (yeni→eski)",
+            "Giriş (eski→yeni)",
+            "Tutar (artan)",
+            "Tutar (azalan)"
+        ]);
+        _cmbSort.SelectedIndex = 0;
+        _cmbSort.SetBounds(460, 6, 150, 23);
+        _cmbSort.SelectedIndexChanged += (_, _) => LoadReservations();
+        listTop.Controls.Add(_cmbSort);
 
         _grid.Dock = DockStyle.Fill;
         _grid.ReadOnly = true;
@@ -218,23 +243,34 @@ public class ReservationControl : UserControl
 
     private void LoadReservations()
     {
-        var customers = _customerService.GetCustomers().ToDictionary(c => c.Id, c => c.GetDisplayInfo());
-        var rooms = _roomService.GetRooms().ToDictionary(r => r.RoomId, r => r.RoomNumber);
-
-        var query = _reservationService.GetReservations().AsEnumerable();
-        var term = _txtSearch.Text.Trim();
-        if (!string.IsNullOrEmpty(term))
+        try
         {
-            query = query.Where(r =>
-                r.ReservationId.ToString().Contains(term, StringComparison.OrdinalIgnoreCase) ||
-                rooms.GetValueOrDefault(r.RoomId, "").Contains(term, StringComparison.OrdinalIgnoreCase) ||
-                customers.GetValueOrDefault(r.CustomerId, "").Contains(term, StringComparison.OrdinalIgnoreCase) ||
-                r.Status.ToString().Contains(term, StringComparison.OrdinalIgnoreCase));
-        }
+            var customers = _customerService.GetCustomers().ToDictionary(c => c.Id, c => c.GetDisplayInfo());
+            var rooms = _roomService.GetRooms().ToDictionary(r => r.RoomId, r => r.RoomNumber);
 
-        _grid.DataSource = query
-            .OrderByDescending(r => r.CheckInDate)
-            .Select(r => new
+            ReservationStatus? statusFilter = null;
+            if (_cmbStatusFilter.SelectedIndex > 0 &&
+                Enum.TryParse<ReservationStatus>(_cmbStatusFilter.SelectedItem!.ToString(), out var status))
+            {
+                statusFilter = status;
+            }
+
+            var sortOrder = _cmbSort.SelectedIndex switch
+            {
+                1 => ReservationSortOrder.CheckInAscending,
+                2 => ReservationSortOrder.AmountAscending,
+                3 => ReservationSortOrder.AmountDescending,
+                _ => ReservationSortOrder.CheckInDescending
+            };
+
+            var filtered = ListQueryHelper.QueryReservations(
+                _reservationService.GetReservations(),
+                _txtSearch.Text,
+                statusFilter,
+                sortOrder,
+                r => $"{customers.GetValueOrDefault(r.CustomerId, "")} {rooms.GetValueOrDefault(r.RoomId, "")}");
+
+            _grid.DataSource = filtered.Select(r => new
             {
                 r.ReservationId,
                 Müşteri = customers.GetValueOrDefault(r.CustomerId, "-"),
@@ -245,6 +281,11 @@ public class ReservationControl : UserControl
                 Tutar = r.TotalAmount,
                 Durum = r.Status.ToString()
             }).ToList();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Rezervasyon listesi yüklenemedi: {ex.Message}", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
     }
 
     private sealed record CustomerItem(int Id, string Display);

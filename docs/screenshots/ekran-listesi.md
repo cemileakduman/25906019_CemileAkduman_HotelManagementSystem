@@ -37,3 +37,14 @@ Bu adımda yalnızca `HotelStore`, interface’ler, pricing ve servis katmanı e
 | `08_checkin_checkout.png` | Check-in / Check-out (4.4) | Confirmed listesi + aktif Stay; ek ücret ve check-out özeti | Check-in/out başarı veya uyarı |
 | `09_odeme.png` | Ödeme (4.5) | Hedef seçimi, tutar/yöntem/tarih, toplam-ödenen-kalan | Ödeme kaydı / tutar &lt; 0 reddi |
 | `10_iptal_engeli.png` | Rezervasyon iptal engeli (4.3) | CheckedIn rezervasyon iptali denemesi | `İptal engeli` MessageBox |
+
+## Adım 5 — Dashboard, raporlama ve filtreleme
+
+> Not: Bu adımda ekran görüntüleri henüz alınmadı; görseller proje sonunda toplu alınacak.
+
+| Dosya adı | Ekran / şartname | Beklenen veri/durum | Mesaj |
+|-----------|------------------|---------------------|-------|
+| `11_dashboard.png` | Dashboard (4.6) | Altı metrik koleksiyondan; seed sonrası toplam oda/müşteri/aktif rezervasyon dolu | — |
+| `12_rapor_tarih_araligi.png` | Rapor 1 (4.6) | Tarih aralığına göre rezervasyon listesi, giriş tarihine sıralı | Geçersiz aralıkta hata MessageBox |
+| `13_rapor_doluluk.png` | Rapor 2 (4.6) | Oda durumuna göre GroupBy; sayı ve oran | — |
+| `14_rapor_tur_gelir.png` | Rapor 3 (4.6) | Oda türüne göre dağılım ve gelir (GroupBy) | — |
