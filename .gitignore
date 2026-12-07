@@ -1,0 +1,32 @@
+## Build
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+Release/
+Debug/
+[Rr]elease/
+[Dd]ebug/
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+## NuGet
+*.nupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+## Publish / publish artifacts
+publish/
+*.publish.xml
+
+## OS / misc
+Thumbs.db
+Desktop.ini
+*.tmp
+*.log
