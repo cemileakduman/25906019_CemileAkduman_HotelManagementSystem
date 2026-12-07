@@ -48,3 +48,7 @@ Bu adımda yalnızca `HotelStore`, interface’ler, pricing ve servis katmanı e
 | `12_rapor_tarih_araligi.png` | Rapor 1 (4.6) | Tarih aralığına göre rezervasyon listesi, giriş tarihine sıralı | Geçersiz aralıkta hata MessageBox |
 | `13_rapor_doluluk.png` | Rapor 2 (4.6) | Oda durumuna göre GroupBy; sayı ve oran | — |
 | `14_rapor_tur_gelir.png` | Rapor 3 (4.6) | Oda türüne göre dağılım ve gelir (GroupBy) | — |
+
+## Adım 6 — Dokümantasyon
+
+Ekran görüntüleri (01–14) README ve `Proje_Raporu.md` içinde gömülü yer tutucu olarak eklendi. PNG dosyaları henüz yoksa kırık görsel beklenen durumdur; görseller toplu alındığında `docs/screenshots/` altına bu adlarla kaydedilip kontrol edilmelidir.

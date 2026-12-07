@@ -61,3 +61,7 @@ Oda durumuna göre `GroupBy`; adet ve yüzde oran.
 
 ### 14_rapor_tur_gelir.png — Tür dağılımı ve gelir
 Oda türüne göre oda/rezervasyon sayısı ve toplam gelir (`GroupBy`).
+
+## Adım 6
+
+Rapor iskeleti: [Proje_Raporu.md](Proje_Raporu.md) §11. README kökünde aynı 01–14 görselleri gömülüdür. PNG’ler sonda toplu eklenecektir.
