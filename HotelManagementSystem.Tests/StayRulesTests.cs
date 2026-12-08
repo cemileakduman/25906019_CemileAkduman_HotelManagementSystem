@@ -80,6 +80,6 @@ public class StayRulesTests
         fx.ReservationService.CancelReservation(reservation.ReservationId);
 
         var ex = Assert.ThrowsAny<Exception>(() => fx.StayService.CheckIn(reservation.ReservationId));
-        Assert.Contains("Confirmed", ex.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("onaylı", ex.Message, StringComparison.OrdinalIgnoreCase);
     }
 }

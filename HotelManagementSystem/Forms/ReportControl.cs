@@ -1,3 +1,4 @@
+using HotelManagementSystem.Helpers;
 using HotelManagementSystem.Interfaces;
 
 namespace HotelManagementSystem.Forms;
@@ -50,14 +51,15 @@ public class ReportControl : UserControl
         btnRun.Click += (_, _) => RunReport();
         top.Controls.Add(btnRun);
 
-        var header = new Panel { Dock = DockStyle.Top, Height = 40, Padding = new Padding(8) };
-        _lblTitle.AutoSize = true;
-        _lblTitle.Font = new Font("Segoe UI", 10f, FontStyle.Bold);
-        _lblTitle.Location = new Point(8, 10);
-        _lblTitle.Text = "Sonuç:";
+        var header = new Panel { Dock = DockStyle.Top, Height = 40, Padding = new Padding(8, 8, 8, 0) };
+        _lblCount.Dock = DockStyle.Right;
         _lblCount.AutoSize = true;
-        _lblCount.Location = new Point(280, 10);
+        _lblCount.Padding = new Padding(8, 4, 8, 0);
         _lblCount.Text = "Kayıt: 0";
+        _lblTitle.Dock = DockStyle.Fill;
+        _lblTitle.Font = new Font("Segoe UI", 10f, FontStyle.Bold);
+        _lblTitle.TextAlign = ContentAlignment.MiddleLeft;
+        _lblTitle.Text = "Sonuç:";
         header.Controls.Add(_lblTitle);
         header.Controls.Add(_lblCount);
 
@@ -82,13 +84,13 @@ public class ReportControl : UserControl
                     _lblCount.Text = $"Kayıt: {reservations.Count}";
                     _grid.DataSource = reservations.Select(r => new
                     {
-                        r.ReservationId,
-                        r.CustomerId,
-                        r.RoomId,
+                        RezervasyonNo = r.ReservationId,
+                        MüşteriNo = r.CustomerId,
+                        OdaNo = r.RoomId,
                         Giriş = r.CheckInDate.ToShortDateString(),
                         Çıkış = r.CheckOutDate.ToShortDateString(),
                         Tutar = r.TotalAmount,
-                        Durum = r.Status.ToString()
+                        Durum = UiLabels.Reservation(r.Status)
                     }).ToList();
                     break;
 
@@ -98,7 +100,7 @@ public class ReportControl : UserControl
                     _lblCount.Text = $"Kayıt: {occupancy.Count}";
                     _grid.DataSource = occupancy.Select(o => new
                     {
-                        Durum = o.Status.ToString(),
+                        Durum = UiLabels.Room(o.Status),
                         OdaSayısı = o.RoomCount,
                         OranYüzde = o.RatioPercent
                     }).ToList();
@@ -110,7 +112,7 @@ public class ReportControl : UserControl
                     _lblCount.Text = $"Kayıt: {revenue.Count}";
                     _grid.DataSource = revenue.Select(r => new
                     {
-                        r.TypeName,
+                        OdaTürü = r.TypeName,
                         OdaSayısı = r.RoomCount,
                         Rezervasyon = r.ReservationCount,
                         Gelir = r.TotalRevenue

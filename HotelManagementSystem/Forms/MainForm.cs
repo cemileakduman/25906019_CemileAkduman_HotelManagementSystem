@@ -32,7 +32,7 @@ public class MainForm : Form
         MinimumSize = new Size(900, 600);
 
         _tabs.Dock = DockStyle.Fill;
-        _tabs.TabPages.Add(CreateTab("Dashboard", new DashboardControl(dashboardService, changeNotifier)));
+        _tabs.TabPages.Add(CreateTab("Ana Sayfa", new DashboardControl(dashboardService, changeNotifier)));
         _tabs.TabPages.Add(CreateTab("Oda Türleri", new RoomTypeManagementControl(roomService)));
         _tabs.TabPages.Add(CreateTab("Odalar", new RoomManagementControl(roomService)));
         _tabs.TabPages.Add(CreateTab("Müşteriler", new CustomerManagementControl(customerService)));
@@ -40,7 +40,7 @@ public class MainForm : Form
             "Rezervasyon",
             new ReservationControl(reservationService, customerService, roomService)));
         _tabs.TabPages.Add(CreateTab(
-            "Check-in / Out",
+            "Giriş / Çıkış",
             new CheckInOutControl(stayService, reservationService, customerService, roomService, paymentService)));
         _tabs.TabPages.Add(CreateTab(
             "Ödeme",

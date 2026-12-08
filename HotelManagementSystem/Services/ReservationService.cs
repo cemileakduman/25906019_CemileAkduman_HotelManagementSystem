@@ -86,7 +86,7 @@ public class ReservationService : IReservationService
             throw new InvalidOperationException("Rezervasyon zaten iptal edilmiş.");
 
         if (reservation.Status == ReservationStatus.CheckedIn)
-            throw new InvalidOperationException("Check-in yapılmış rezervasyon iptal edilemez.");
+            throw new InvalidOperationException("Giriş yapılmış rezervasyon iptal edilemez.");
 
         var hasActiveStay = _store.Stays.Any(s =>
             s.ReservationId == reservationId && ActiveRecordRules.IsActiveStay(s));
@@ -94,7 +94,7 @@ public class ReservationService : IReservationService
             throw new InvalidOperationException("Aktif konaklaması olan rezervasyon iptal edilemez.");
 
         if (reservation.Status != ReservationStatus.Confirmed)
-            throw new InvalidOperationException("Yalnızca onaylı (Confirmed) rezervasyonlar iptal edilebilir.");
+            throw new InvalidOperationException("Yalnızca onaylı rezervasyonlar iptal edilebilir.");
 
         reservation.Status = ReservationStatus.Cancelled;
 

@@ -27,7 +27,7 @@ public class StayService : IStayService
             ?? throw new InvalidOperationException("Rezervasyon bulunamadı.");
 
         if (reservation.Status != ReservationStatus.Confirmed)
-            throw new InvalidOperationException("Check-in yalnızca Confirmed rezervasyon için yapılabilir.");
+            throw new InvalidOperationException("Giriş yalnızca onaylı rezervasyon için yapılabilir.");
 
         if (_store.Stays.Any(s => s.ReservationId == reservationId && ActiveRecordRules.IsActiveStay(s)))
             throw new InvalidOperationException("Bu rezervasyon için zaten aktif konaklama var.");
@@ -50,7 +50,7 @@ public class StayService : IStayService
     public Stay CheckOut(int stayId, RoomStatus roomStatusAfterCheckout = RoomStatus.Available)
     {
         if (roomStatusAfterCheckout is not (RoomStatus.Available or RoomStatus.Maintenance))
-            throw new ArgumentException("Check-out sonrası oda yalnızca Available veya Maintenance olabilir.");
+            throw new ArgumentException("Çıkış sonrası oda yalnızca müsait veya bakımda olabilir.");
 
         var stay = _store.FindStay(stayId)
             ?? throw new InvalidOperationException("Konaklama bulunamadı.");

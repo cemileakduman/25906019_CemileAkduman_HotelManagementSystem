@@ -100,7 +100,7 @@ public class RoomTypeManagementControl : UserControl
 
         _grid.DataSource = query.Select(t => new
         {
-            t.RoomTypeId,
+            TürNo = t.RoomTypeId,
             Ad = t.TypeName,
             Açıklama = t.Description,
             TemelÜcret = t.BaseRate
@@ -110,7 +110,7 @@ public class RoomTypeManagementControl : UserControl
     private void OnSelectionChanged()
     {
         if (_grid.CurrentRow?.DataBoundItem is null) return;
-        var id = Convert.ToInt32(_grid.CurrentRow.Cells["RoomTypeId"].Value);
+        var id = Convert.ToInt32(_grid.CurrentRow.Cells["TürNo"].Value);
         var type = _roomService.GetRoomType(id);
         if (type is null) return;
 

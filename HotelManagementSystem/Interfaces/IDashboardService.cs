@@ -3,6 +3,8 @@ namespace HotelManagementSystem.Interfaces;
 public interface IDashboardService
 {
     DashboardMetrics GetMetrics();
+    IReadOnlyList<DashboardListItem> GetTodayExpectedCheckIns();
+    IReadOnlyList<DashboardListItem> GetActiveStays();
 }
 
 public sealed class DashboardMetrics
@@ -14,4 +16,12 @@ public sealed class DashboardMetrics
     public int ActiveReservations { get; init; }
     public int TodayCheckIns { get; init; }
     public int TodayCheckOuts { get; init; }
+}
+
+public sealed class DashboardListItem
+{
+    public string Müşteri { get; init; } = "";
+    public string Oda { get; init; } = "";
+    public string Tarih { get; init; } = "";
+    public string Durum { get; init; } = "";
 }

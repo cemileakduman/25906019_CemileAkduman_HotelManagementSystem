@@ -1,3 +1,4 @@
+using HotelManagementSystem.Helpers;
 using HotelManagementSystem.Interfaces;
 using HotelManagementSystem.Models;
 
@@ -38,7 +39,12 @@ public class RoomManagementControl : UserControl
         top.Controls.Add(new Label { Text = "Durum:", AutoSize = true, Location = new Point(180, 14) });
         _cmbFilterStatus.DropDownStyle = ComboBoxStyle.DropDownList;
         _cmbFilterStatus.Items.Add("Tümü");
-        _cmbFilterStatus.Items.AddRange(Enum.GetNames<RoomStatus>());
+        _cmbFilterStatus.Items.AddRange([
+            UiLabels.Room(RoomStatus.Available),
+            UiLabels.Room(RoomStatus.Reserved),
+            UiLabels.Room(RoomStatus.Occupied),
+            UiLabels.Room(RoomStatus.Maintenance)
+        ]);
         _cmbFilterStatus.SelectedIndex = 0;
         _cmbFilterStatus.SetBounds(230, 10, 110, 23);
         _cmbFilterStatus.SelectedIndexChanged += (_, _) => LoadGrid();
@@ -137,14 +143,14 @@ public class RoomManagementControl : UserControl
 
         if (currentSystemStatus is RoomStatus.Reserved or RoomStatus.Occupied)
         {
-            _cmbStatus.Items.Add(currentSystemStatus.Value.ToString());
+            _cmbStatus.Items.Add(UiLabels.Room(currentSystemStatus.Value));
             _cmbStatus.SelectedIndex = 0;
             _cmbStatus.Enabled = false;
             return;
         }
 
-        _cmbStatus.Items.Add(RoomStatus.Available.ToString());
-        _cmbStatus.Items.Add(RoomStatus.Maintenance.ToString());
+        _cmbStatus.Items.Add(UiLabels.Room(RoomStatus.Available));
+        _cmbStatus.Items.Add(UiLabels.Room(RoomStatus.Maintenance));
         _cmbStatus.SelectedIndex = 0;
     }
 
@@ -157,9 +163,9 @@ public class RoomManagementControl : UserControl
         if (!string.IsNullOrEmpty(term))
             query = query.Where(r => r.RoomNumber.Contains(term, StringComparison.OrdinalIgnoreCase));
 
-        if (_cmbFilterStatus.SelectedIndex > 0 &&
-            Enum.TryParse<RoomStatus>(_cmbFilterStatus.SelectedItem!.ToString(), out var statusFilter))
+        if (_cmbFilterStatus.SelectedIndex > 0)
         {
+            var statusFilter = UiLabels.ParseRoom(_cmbFilterStatus.SelectedItem!.ToString()!);
             query = query.Where(r => r.Status == statusFilter);
         }
 
@@ -175,19 +181,19 @@ public class RoomManagementControl : UserControl
 
         _grid.DataSource = query.Select(r => new
         {
-            r.RoomId,
+            OdaNo = r.RoomId,
             Numara = r.RoomNumber,
             Tür = types.GetValueOrDefault(r.RoomTypeId, "-"),
-            r.Capacity,
+            Kapasite = r.Capacity,
             Ücret = r.NightlyRate,
-            Durum = r.Status.ToString()
+            Durum = UiLabels.Room(r.Status)
         }).ToList();
     }
 
     private void OnSelectionChanged()
     {
         if (_grid.CurrentRow?.DataBoundItem is null) return;
-        var id = Convert.ToInt32(_grid.CurrentRow.Cells["RoomId"].Value);
+        var id = Convert.ToInt32(_grid.CurrentRow.Cells["OdaNo"].Value);
         var room = _roomService.GetRoom(id);
         if (room is null) return;
 
@@ -198,16 +204,11 @@ public class RoomManagementControl : UserControl
         _numRate.Value = room.NightlyRate;
         FillEditableStatuses(room.Status);
         if (_cmbStatus.Enabled)
-            _cmbStatus.SelectedItem = room.Status.ToString();
+            _cmbStatus.SelectedItem = UiLabels.Room(room.Status);
     }
 
-    private RoomStatus ReadEditableStatus()
-    {
-        if (!_cmbStatus.Enabled)
-            return Enum.Parse<RoomStatus>(_cmbStatus.SelectedItem!.ToString()!);
-
-        return Enum.Parse<RoomStatus>(_cmbStatus.SelectedItem!.ToString()!);
-    }
+    private RoomStatus ReadEditableStatus() =>
+        UiLabels.ParseRoom(_cmbStatus.SelectedItem!.ToString()!);
 
     private void AddRoom()
     {
@@ -254,7 +255,7 @@ public class RoomManagementControl : UserControl
             if (status is (RoomStatus.Reserved or RoomStatus.Occupied) &&
                 existing.Status is not (RoomStatus.Reserved or RoomStatus.Occupied))
             {
-                throw new InvalidOperationException("Reserved/Occupied durumu yalnızca sistem tarafından atanır.");
+                throw new InvalidOperationException("Rezerve veya Dolu durumu yalnızca sistem tarafından atanır.");
             }
 
             var room = new Room(_selectedId.Value, _txtNumber.Text, typeId, (int)_numCapacity.Value, _numRate.Value, status);

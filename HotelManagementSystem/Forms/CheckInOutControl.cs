@@ -1,3 +1,4 @@
+using HotelManagementSystem.Helpers;
 using HotelManagementSystem.Interfaces;
 using HotelManagementSystem.Models;
 
@@ -37,37 +38,45 @@ public class CheckInOutControl : UserControl
 
     private void BuildLayout()
     {
-        var topLabel = new Label
+        var split = new SplitContainer
         {
-            Text = "Confirmed rezervasyonlar (Check-in)",
-            Dock = DockStyle.Top,
-            Height = 24,
-            Padding = new Padding(8, 4, 8, 0)
+            Dock = DockStyle.Fill,
+            Orientation = Orientation.Horizontal,
+            SplitterWidth = 6,
+            Panel1MinSize = 140,
+            Panel2MinSize = 180
         };
 
-        var topButtons = new Panel { Dock = DockStyle.Top, Height = 40, Padding = new Padding(8) };
-        var btnCheckIn = new Button { Text = "Check-in Yap", Width = 120, Location = new Point(8, 6) };
-        var btnRefresh = new Button { Text = "Yenile", Width = 90, Location = new Point(140, 6) };
+        var topPanel = new Panel { Dock = DockStyle.Fill };
+        var topHeader = new Panel { Dock = DockStyle.Top, Height = 64, Padding = new Padding(8) };
+        topHeader.Controls.Add(new Label
+        {
+            Text = "Onaylı rezervasyonlar (giriş için)",
+            AutoSize = true,
+            Location = new Point(8, 6),
+            Font = new Font("Segoe UI Semibold", 9.5f, FontStyle.Bold)
+        });
+        var btnCheckIn = new Button { Text = "Giriş Yap", Width = 120, Location = new Point(8, 30) };
+        var btnRefresh = new Button { Text = "Yenile", Width = 90, Location = new Point(140, 30) };
         btnCheckIn.Click += (_, _) => DoCheckIn();
         btnRefresh.Click += (_, _) => Reload();
-        topButtons.Controls.AddRange([btnCheckIn, btnRefresh]);
+        topHeader.Controls.AddRange([btnCheckIn, btnRefresh]);
 
-        _confirmedGrid.Dock = DockStyle.Top;
-        _confirmedGrid.Height = 180;
-        _confirmedGrid.ReadOnly = true;
-        _confirmedGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        _confirmedGrid.MultiSelect = false;
-        _confirmedGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        ConfigureGrid(_confirmedGrid);
+        topPanel.Controls.Add(_confirmedGrid);
+        topPanel.Controls.Add(topHeader);
 
-        var midLabel = new Label
+        var bottomPanel = new Panel { Dock = DockStyle.Fill };
+        var midHeader = new Panel { Dock = DockStyle.Top, Height = 28, Padding = new Padding(8, 4, 8, 0) };
+        midHeader.Controls.Add(new Label
         {
-            Text = "Aktif konaklamalar (Check-out)",
-            Dock = DockStyle.Top,
-            Height = 24,
-            Padding = new Padding(8, 4, 8, 0)
-        };
+            Text = "Aktif konaklamalar (çıkış için)",
+            AutoSize = true,
+            Location = new Point(8, 4),
+            Font = new Font("Segoe UI Semibold", 9.5f, FontStyle.Bold)
+        });
 
-        var checkoutPanel = new Panel { Dock = DockStyle.Bottom, Height = 120, Padding = new Padding(8) };
+        var checkoutPanel = new Panel { Dock = DockStyle.Bottom, Height = 110, Padding = new Padding(8) };
         checkoutPanel.Controls.Add(new Label { Text = "Ek ücret:", Location = new Point(8, 12), AutoSize = true });
         _numExtra.DecimalPlaces = 2;
         _numExtra.Maximum = 1_000_000;
@@ -79,35 +88,53 @@ public class CheckInOutControl : UserControl
         btnAddExtra.Click += (_, _) => AddExtra();
         checkoutPanel.Controls.Add(btnAddExtra);
 
-        checkoutPanel.Controls.Add(new Label { Text = "Check-out sonrası oda:", Location = new Point(8, 48), AutoSize = true });
+        checkoutPanel.Controls.Add(new Label { Text = "Çıkış sonrası oda:", Location = new Point(8, 48), AutoSize = true });
         _cmbRoomAfter.DropDownStyle = ComboBoxStyle.DropDownList;
-        _cmbRoomAfter.Items.AddRange([RoomStatus.Available.ToString(), RoomStatus.Maintenance.ToString()]);
+        _cmbRoomAfter.Items.AddRange([
+            UiLabels.Room(RoomStatus.Available),
+            UiLabels.Room(RoomStatus.Maintenance)
+        ]);
         _cmbRoomAfter.SelectedIndex = 0;
         _cmbRoomAfter.SetBounds(160, 44, 140, 23);
         checkoutPanel.Controls.Add(_cmbRoomAfter);
 
-        var btnCheckOut = new Button { Text = "Check-out Yap", Width = 120, Location = new Point(320, 42) };
+        var btnCheckOut = new Button { Text = "Çıkış Yap", Width = 120, Location = new Point(320, 42) };
         btnCheckOut.Click += (_, _) => DoCheckOut();
         checkoutPanel.Controls.Add(btnCheckOut);
 
         _lblTotals.AutoSize = true;
-        _lblTotals.Location = new Point(8, 84);
+        _lblTotals.Location = new Point(8, 80);
         _lblTotals.Text = "Toplam / ek ücret / kalan: -";
         checkoutPanel.Controls.Add(_lblTotals);
 
-        _activeStayGrid.Dock = DockStyle.Fill;
-        _activeStayGrid.ReadOnly = true;
-        _activeStayGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        _activeStayGrid.MultiSelect = false;
-        _activeStayGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        ConfigureGrid(_activeStayGrid);
         _activeStayGrid.SelectionChanged += (_, _) => UpdateTotals();
 
-        Controls.Add(_activeStayGrid);
-        Controls.Add(checkoutPanel);
-        Controls.Add(midLabel);
-        Controls.Add(_confirmedGrid);
-        Controls.Add(topButtons);
-        Controls.Add(topLabel);
+        bottomPanel.Controls.Add(_activeStayGrid);
+        bottomPanel.Controls.Add(checkoutPanel);
+        bottomPanel.Controls.Add(midHeader);
+
+        split.Panel1.Controls.Add(topPanel);
+        split.Panel2.Controls.Add(bottomPanel);
+
+        Controls.Add(split);
+        HandleCreated += (_, _) =>
+        {
+            if (!split.IsDisposed && split.Height > 200)
+                split.SplitterDistance = Math.Max(split.Panel1MinSize, split.Height / 2 - 20);
+        };
+    }
+
+    private static void ConfigureGrid(DataGridView grid)
+    {
+        grid.Dock = DockStyle.Fill;
+        grid.ReadOnly = true;
+        grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        grid.MultiSelect = false;
+        grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        grid.RowHeadersVisible = false;
+        grid.AllowUserToAddRows = false;
+        grid.AllowUserToResizeRows = false;
     }
 
     private void Reload()
@@ -127,7 +154,7 @@ public class CheckInOutControl : UserControl
             .OrderBy(r => r.CheckInDate)
             .Select(r => new
             {
-                r.ReservationId,
+                RezervasyonNo = r.ReservationId,
                 Müşteri = customers.GetValueOrDefault(r.CustomerId, "-"),
                 Oda = rooms.GetValueOrDefault(r.RoomId, "-"),
                 Giriş = r.CheckInDate.ToShortDateString(),
@@ -147,11 +174,11 @@ public class CheckInOutControl : UserControl
                 var reservation = _reservationService.GetReservation(s.ReservationId);
                 return new
                 {
-                    s.StayId,
-                    s.ReservationId,
+                    KonaklamaNo = s.StayId,
+                    RezervasyonNo = s.ReservationId,
                     Müşteri = reservation is null ? "-" : customers.GetValueOrDefault(reservation.CustomerId, "-"),
                     Oda = reservation is null ? "-" : rooms.GetValueOrDefault(reservation.RoomId, "-"),
-                    CheckIn = s.ActualCheckIn.ToString("g"),
+                    GirişZamanı = s.ActualCheckIn.ToString("g"),
                     EkÜcret = s.ExtraCharges,
                     RezervasyonTutarı = reservation?.TotalAmount ?? 0m
                 };
@@ -162,15 +189,15 @@ public class CheckInOutControl : UserControl
     {
         if (_confirmedGrid.CurrentRow?.DataBoundItem is null)
         {
-            MessageBox.Show("Check-in için Confirmed rezervasyon seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show("Giriş için onaylı bir rezervasyon seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
 
-        var id = Convert.ToInt32(_confirmedGrid.CurrentRow.Cells["ReservationId"].Value);
         try
         {
+            var id = Convert.ToInt32(_confirmedGrid.CurrentRow.Cells["RezervasyonNo"].Value);
             var stay = _stayService.CheckIn(id);
-            MessageBox.Show($"Check-in tamamlandı. Stay No: {stay.StayId}", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show($"Giriş tamamlandı. Konaklama no: {stay.StayId}", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Reload();
         }
         catch (Exception ex)
@@ -202,24 +229,23 @@ public class CheckInOutControl : UserControl
         if (!TryGetSelectedStayId(out var stayId))
             return;
 
-        var roomStatus = Enum.Parse<RoomStatus>(_cmbRoomAfter.SelectedItem!.ToString()!);
         try
         {
-            var stay = _stayService.GetStay(stayId)!;
-            var bill = _paymentService.GetBillTotal(reservationId: stay.ReservationId, stayId: stayId);
-            var remaining = _paymentService.GetRemainingAmount(reservationId: stay.ReservationId, stayId: stayId);
-
-            var confirm = MessageBox.Show(
-                $"Toplam: {bill:C}\nEk ücretler: {stay.ExtraCharges:C}\nKalan: {remaining:C}\n\nCheck-out yapılsın mı?",
-                "Check-out özeti",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (confirm != DialogResult.Yes)
-                return;
+            var roomStatus = UiLabels.ParseRoom(_cmbRoomAfter.SelectedItem!.ToString()!);
+            var remaining = _paymentService.GetRemainingAmount(null, stayId);
+            if (remaining > 0)
+            {
+                var confirm = MessageBox.Show(
+                    $"Kalan ödeme {remaining:C}. Yine de çıkış yapılsın mı?",
+                    "Ödeme uyarısı",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning);
+                if (confirm != DialogResult.Yes)
+                    return;
+            }
 
             _stayService.CheckOut(stayId, roomStatus);
-            MessageBox.Show("Check-out tamamlandı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show("Çıkış tamamlandı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Reload();
         }
         catch (Exception ex)
@@ -238,14 +264,15 @@ public class CheckInOutControl : UserControl
 
         try
         {
-            var stay = _stayService.GetStay(stayId)!;
-            var bill = _paymentService.GetBillTotal(reservationId: stay.ReservationId, stayId: stayId);
-            var remaining = _paymentService.GetRemainingAmount(reservationId: stay.ReservationId, stayId: stayId);
-            _lblTotals.Text = $"Toplam: {bill:C} | Ek ücret: {stay.ExtraCharges:C} | Kalan: {remaining:C}";
+            var stay = _stayService.GetStay(stayId);
+            var total = _paymentService.GetBillTotal(null, stayId);
+            var remaining = _paymentService.GetRemainingAmount(null, stayId);
+            _lblTotals.Text =
+                $"Toplam: {total:C} | Ek ücret: {stay?.ExtraCharges ?? 0m:C} | Kalan: {remaining:C}";
         }
-        catch (Exception ex)
+        catch
         {
-            _lblTotals.Text = ex.Message;
+            _lblTotals.Text = "Toplam / ek ücret / kalan: -";
         }
     }
 
@@ -259,7 +286,7 @@ public class CheckInOutControl : UserControl
             return false;
         }
 
-        stayId = Convert.ToInt32(_activeStayGrid.CurrentRow.Cells["StayId"].Value);
+        stayId = Convert.ToInt32(_activeStayGrid.CurrentRow.Cells["KonaklamaNo"].Value);
         return true;
     }
 }

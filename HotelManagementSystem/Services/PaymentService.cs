@@ -26,7 +26,7 @@ public class PaymentService : IPaymentService
             throw new ArgumentOutOfRangeException(nameof(amount), "Ödeme tutarı negatif olamaz.");
 
         if (reservationId is null && stayId is null)
-            throw new ArgumentException("ReservationId veya StayId zorunludur.");
+            throw new ArgumentException("Rezervasyon veya konaklama seçimi zorunludur.");
 
         if (reservationId.HasValue && _store.FindReservation(reservationId.Value) is null)
             throw new ArgumentException("Rezervasyon bulunamadı.", nameof(reservationId));
@@ -54,7 +54,7 @@ public class PaymentService : IPaymentService
     public decimal GetBillTotal(int? reservationId = null, int? stayId = null)
     {
         if (reservationId is null && stayId is null)
-            throw new ArgumentException("ReservationId veya StayId zorunludur.");
+            throw new ArgumentException("Rezervasyon veya konaklama seçimi zorunludur.");
 
         if (reservationId.HasValue)
         {

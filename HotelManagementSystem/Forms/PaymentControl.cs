@@ -1,3 +1,4 @@
+using HotelManagementSystem.Helpers;
 using HotelManagementSystem.Interfaces;
 using HotelManagementSystem.Models;
 
@@ -53,7 +54,12 @@ public class PaymentControl : UserControl
 
         formPanel.Controls.Add(new Label { Text = "Yöntem:", Location = new Point(240, 48), AutoSize = true });
         _cmbMethod.DropDownStyle = ComboBoxStyle.DropDownList;
-        _cmbMethod.Items.AddRange(Enum.GetNames<PaymentMethod>());
+        _cmbMethod.Items.AddRange([
+            UiLabels.Method(PaymentMethod.Cash),
+            UiLabels.Method(PaymentMethod.CreditCard),
+            UiLabels.Method(PaymentMethod.DebitCard),
+            UiLabels.Method(PaymentMethod.BankTransfer)
+        ]);
         _cmbMethod.SelectedIndex = 0;
         _cmbMethod.SetBounds(300, 44, 140, 23);
         formPanel.Controls.Add(_cmbMethod);
@@ -94,7 +100,7 @@ public class PaymentControl : UserControl
         {
             var name = customers.GetValueOrDefault(reservation.CustomerId, "-");
             items.Add(new PaymentTarget(
-                $"R#{reservation.ReservationId} | {name} | {reservation.Status}",
+                $"Rezervasyon #{reservation.ReservationId} | {name} | {UiLabels.Reservation(reservation.Status)}",
                 reservation.ReservationId,
                 null));
         }
@@ -104,7 +110,7 @@ public class PaymentControl : UserControl
             var reservation = _reservationService.GetReservation(stay.ReservationId);
             var name = reservation is null ? "-" : customers.GetValueOrDefault(reservation.CustomerId, "-");
             items.Add(new PaymentTarget(
-                $"S#{stay.StayId} (R#{stay.ReservationId}) | {name} | {stay.Status}",
+                $"Konaklama #{stay.StayId} (Rez. #{stay.ReservationId}) | {name} | {UiLabels.Stay(stay.Status)}",
                 stay.ReservationId,
                 stay.StayId));
         }
@@ -129,7 +135,7 @@ public class PaymentControl : UserControl
             var paid = _paymentService.GetTotalPaid(target.ReservationId, target.StayId);
             var remaining = _paymentService.GetRemainingAmount(target.ReservationId, target.StayId);
             var status = _paymentService.ResolvePaymentStatus(target.ReservationId, target.StayId);
-            _lblSummary.Text = $"Toplam: {total:C} | Ödenen: {paid:C} | Kalan: {remaining:C} | Durum: {status}";
+            _lblSummary.Text = $"Toplam: {total:C} | Ödenen: {paid:C} | Kalan: {remaining:C} | Durum: {UiLabels.Payment(status)}";
         }
         catch (Exception ex)
         {
@@ -147,7 +153,7 @@ public class PaymentControl : UserControl
 
         try
         {
-            var method = Enum.Parse<PaymentMethod>(_cmbMethod.SelectedItem!.ToString()!);
+            var method = UiLabels.ParseMethod(_cmbMethod.SelectedItem!.ToString()!);
             var payment = _paymentService.AddPayment(
                 _numAmount.Value,
                 _dtPayment.Value.Date,
@@ -156,7 +162,7 @@ public class PaymentControl : UserControl
                 target.StayId);
 
             MessageBox.Show(
-                $"Ödeme kaydedildi. No: {payment.PaymentId}, Durum: {payment.Status}",
+                $"Ödeme kaydedildi. No: {payment.PaymentId}, Durum: {UiLabels.Payment(payment.Status)}",
                 "Bilgi",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
@@ -177,13 +183,13 @@ public class PaymentControl : UserControl
             .OrderByDescending(p => p.PaymentId)
             .Select(p => new
             {
-                p.PaymentId,
-                p.ReservationId,
-                p.StayId,
+                ÖdemeNo = p.PaymentId,
+                RezervasyonNo = p.ReservationId,
+                KonaklamaNo = p.StayId,
                 Tutar = p.Amount,
                 Tarih = p.PaymentDate.ToShortDateString(),
-                Yöntem = p.Method.ToString(),
-                Durum = p.Status.ToString()
+                Yöntem = UiLabels.Method(p.Method),
+                Durum = UiLabels.Payment(p.Status)
             }).ToList();
     }
 

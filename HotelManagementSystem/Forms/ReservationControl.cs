@@ -96,9 +96,14 @@ public class ReservationControl : UserControl
         listTop.Controls.Add(new Label { Text = "Durum:", Location = new Point(220, 10), AutoSize = true });
         _cmbStatusFilter.DropDownStyle = ComboBoxStyle.DropDownList;
         _cmbStatusFilter.Items.Add("Tümü");
-        _cmbStatusFilter.Items.AddRange(Enum.GetNames<ReservationStatus>());
+        _cmbStatusFilter.Items.AddRange([
+            UiLabels.Reservation(ReservationStatus.Confirmed),
+            UiLabels.Reservation(ReservationStatus.CheckedIn),
+            UiLabels.Reservation(ReservationStatus.CheckedOut),
+            UiLabels.Reservation(ReservationStatus.Cancelled)
+        ]);
         _cmbStatusFilter.SelectedIndex = 0;
-        _cmbStatusFilter.SetBounds(270, 6, 120, 23);
+        _cmbStatusFilter.SetBounds(270, 6, 140, 23);
         _cmbStatusFilter.SelectedIndexChanged += (_, _) => LoadReservations();
         listTop.Controls.Add(_cmbStatusFilter);
 
@@ -224,7 +229,7 @@ public class ReservationControl : UserControl
             return;
         }
 
-        var id = Convert.ToInt32(_grid.CurrentRow.Cells["ReservationId"].Value);
+        var id = Convert.ToInt32(_grid.CurrentRow.Cells["RezervasyonNo"].Value);
         if (MessageBox.Show("Seçili rezervasyon iptal edilsin mi?", "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
             return;
 
@@ -249,11 +254,8 @@ public class ReservationControl : UserControl
             var rooms = _roomService.GetRooms().ToDictionary(r => r.RoomId, r => r.RoomNumber);
 
             ReservationStatus? statusFilter = null;
-            if (_cmbStatusFilter.SelectedIndex > 0 &&
-                Enum.TryParse<ReservationStatus>(_cmbStatusFilter.SelectedItem!.ToString(), out var status))
-            {
-                statusFilter = status;
-            }
+            if (_cmbStatusFilter.SelectedIndex > 0)
+                statusFilter = UiLabels.ParseReservation(_cmbStatusFilter.SelectedItem!.ToString()!);
 
             var sortOrder = _cmbSort.SelectedIndex switch
             {
@@ -272,14 +274,14 @@ public class ReservationControl : UserControl
 
             _grid.DataSource = filtered.Select(r => new
             {
-                r.ReservationId,
+                RezervasyonNo = r.ReservationId,
                 Müşteri = customers.GetValueOrDefault(r.CustomerId, "-"),
                 Oda = rooms.GetValueOrDefault(r.RoomId, "-"),
                 Giriş = r.CheckInDate.ToShortDateString(),
                 Çıkış = r.CheckOutDate.ToShortDateString(),
                 Konuk = r.GuestCount,
                 Tutar = r.TotalAmount,
-                Durum = r.Status.ToString()
+                Durum = UiLabels.Reservation(r.Status)
             }).ToList();
         }
         catch (Exception ex)

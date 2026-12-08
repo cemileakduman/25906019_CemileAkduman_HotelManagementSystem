@@ -1,3 +1,4 @@
+using HotelManagementSystem.Helpers;
 using HotelManagementSystem.Interfaces;
 using HotelManagementSystem.Models;
 
@@ -117,11 +118,10 @@ public class CustomerManagementControl : UserControl
             _ => query.OrderBy(c => c.FirstName).ThenBy(c => c.LastName)
         };
 
-        // GetDisplayInfo polimorfik kullanım (şartname 3.3).
         _grid.DataSource = query.Select(c => new
         {
-            c.Id,
-            Görünüm = c.GetDisplayInfo(),
+            MüşteriNo = c.Id,
+            Özet = c.GetDisplayInfo(),
             Ad = c.FirstName,
             Soyad = c.LastName,
             Telefon = c.Phone,
@@ -133,7 +133,7 @@ public class CustomerManagementControl : UserControl
     private void OnSelectionChanged()
     {
         if (_grid.CurrentRow?.DataBoundItem is null) return;
-        var id = Convert.ToInt32(_grid.CurrentRow.Cells["Id"].Value);
+        var id = Convert.ToInt32(_grid.CurrentRow.Cells["MüşteriNo"].Value);
         var customer = _customerService.GetCustomer(id);
         if (customer is null) return;
 
@@ -159,11 +159,11 @@ public class CustomerManagementControl : UserControl
                 stayByReservation.TryGetValue(r.ReservationId, out var stay);
                 return new
                 {
-                    r.ReservationId,
+                    RezervasyonNo = r.ReservationId,
                     Giriş = r.CheckInDate.ToShortDateString(),
                     Çıkış = r.CheckOutDate.ToShortDateString(),
-                    RezervasyonDurumu = r.Status.ToString(),
-                    Konaklama = stay is null ? "-" : stay.Status.ToString(),
+                    RezervasyonDurumu = UiLabels.Reservation(r.Status),
+                    Konaklama = stay is null ? "-" : UiLabels.Stay(stay.Status),
                     EkÜcret = stay?.ExtraCharges ?? 0m,
                     Tutar = r.TotalAmount
                 };
