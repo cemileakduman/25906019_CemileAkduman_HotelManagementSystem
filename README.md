@@ -1,12 +1,13 @@
 # Otel Rezervasyon ve Yönetim Sistemi
 
-**Hotel Reservation and Management System**
-
 C#, OOP ve SOLID ilkeleriyle geliştirilmiş; oda, müşteri, rezervasyon, giriş-çıkış, ücretlendirme ve raporlama süreçlerini kapsayan modüler Windows Forms uygulaması.
 
-**Geliştirici:** [AD SOYAD] · Okul No: [OKUL NO]  
-**Ders:** BGY203 / YBS223 — Nesne Tabanlı Programlama  
-**GitHub:** https://github.com/cemileakduman/25906019_CemileAkduman_HotelManagementSystem
+| | |
+|---|---|
+| **Öğrenci** | Cemile Akduman |
+| **Okul numarası** | 25906019 |
+| **Ders** | BGY203 / YBS223 — Nesne Tabanlı Programlama |
+| **GitHub** | https://github.com/cemileakduman/25906019_CemileAkduman_HotelManagementSystem |
 
 ---
 
@@ -16,22 +17,22 @@ Otel işletmesinin temel rezervasyon ve konaklama akışını örnekleyen bir ma
 
 ---
 
-## Temel özellikler ve modüller
+## Temel özellikler ve uygulama modülleri
 
 | Modül | İşlev |
 |--------|--------|
-| **Dashboard** | Toplam/müsait/dolu oda, müşteri, aktif rezervasyon, bugünkü giriş-çıkış (koleksiyondan canlı) |
-| **Oda Türü Yönetimi** | Standart/Deluxe/Suite vb. CRUD, arama/sıralama |
-| **Oda Yönetimi** | CRUD, durum/tür filtre, arama; Reserved/Occupied yalnızca sistem |
-| **Müşteri Yönetimi** | CRUD, doğrulama, geçmiş, aktif kayıtta silme engeli |
-| **Rezervasyon** | Müsait oda, ücret önizleme, oluşturma/iptal, filtre/sıralama |
-| **Check-in / Check-out** | Confirmed→Occupied; ek ücret; Available/Maintenance |
-| **Ödeme** | Kısmi/tam ödeme, kalan tutar, PaymentStatus |
-| **Raporlama** | Tarih aralığı rezervasyonları; doluluk; türe göre gelir (`GroupBy`) |
+| **Ana Sayfa (Dashboard)** | Toplam/müsait/dolu oda, doluluk oranı, müşteri, aktif rezervasyon, bugünkü giriş-çıkış; beklenen giriş ve aktif konaklama listeleri |
+| **Oda Türü Yönetimi** | Standart/Deluxe/Suite vb. CRUD, arama ve sıralama |
+| **Oda Yönetimi** | CRUD, durum/tür filtresi, arama; Rezerve/Dolu durumları yalnızca sistem tarafından atanır |
+| **Müşteri Yönetimi** | CRUD, iletişim doğrulama, geçmiş görüntüleme, aktif kayıtta silme engeli |
+| **Rezervasyon** | Müsait oda seçimi, ücret önizleme, oluşturma/iptal, filtre ve sıralama |
+| **Giriş / Çıkış** | Onaylı rezervasyondan giriş; ek ücret; çıkış sonrası oda Müsait veya Bakımda |
+| **Ödeme** | Kısmi/tam ödeme, kalan tutar, ödeme durumu |
+| **Raporlama** | Tarih aralığı rezervasyonları; oda doluluk özeti; türe göre gelir (`GroupBy`) |
 
 ---
 
-## Teknolojiler ve ortam
+## Teknolojiler ve geliştirme ortamı
 
 - **Dil:** C#
 - **Çatı:** .NET 8 (Windows)
@@ -43,30 +44,37 @@ Otel işletmesinin temel rezervasyon ve konaklama akışını örnekleyen bir ma
 
 ---
 
-## Başlangıç verisi (SeedData)
+## Başlangıç verisi ve ayarlar (SeedData)
 
-Uygulama açıldığında `Helpers/SeedData.cs` örnek kayıt yükler:
+Uygulama ilk açıldığında `Helpers/SeedData.cs` örnek kayıt yükler:
 
-- **3 oda türü:** Standart, Deluxe, Suite
-- **6 oda:** 101, 102, 201, 202, 301 (Available/Reserved); **302 Maintenance**
-- **4 müşteri:** Ayşe Yılmaz, Mehmet Demir, Zeynep Kara, Ali Çelik
-- **2 Confirmed rezervasyon:** gelecek tarihli; ilgili odalar Reserved
+- **3 oda türü:** Standart, Deluxe, Suite  
+- **6 oda:** 101, 102, 201, 202, 301 (Müsait/Rezerve); **302 Bakımda**  
+- **4 müşteri:** Ayşe Yılmaz, Mehmet Demir, Zeynep Kara, Ali Çelik  
+- **2 onaylı rezervasyon:** gelecek tarihli; ilgili odalar Rezerve  
 
-Kayıtlar yalnızca bellek içindedir; uygulama kapanınca silinir. Dosya/DB kalıcılığı yoktur.
+Kayıtlar yalnızca bellek içindedir; uygulama kapanınca silinir. Ek yapılandırma dosyası gerekmez.
 
 ---
 
 ## Visual Studio ile açma ve çalıştırma
 
-1. Depoyu klonlayın veya ZIP’i açın.
-2. Visual Studio 2022’de `HotelManagementSystem.sln` dosyasını açın.
-3. Başlangıç projesi: **HotelManagementSystem**.
-4. **F5** veya *Debug → Start Debugging* ile çalıştırın.
-5. Alternatif CLI:
+1. Depoyu klonlayın veya ZIP’i açın.  
+2. Visual Studio 2022’de kökteki `HotelManagementSystem.sln` dosyasını açın.  
+3. Başlangıç projesi: **HotelManagementSystem**.  
+4. **F5** veya *Debug → Start Debugging* ile çalıştırın.  
+
+CLI ile:
 
 ```powershell
 cd HotelManagementSystem
 dotnet run
+```
+
+Release derleme:
+
+```powershell
+dotnet build HotelManagementSystem.sln -c Release
 ```
 
 ---
@@ -79,20 +87,22 @@ dotnet run
 ├── HotelManagementSystem/           # WinForms uygulaması
 │   ├── Forms/                       # UI (yalnızca sunum)
 │   ├── Models/                      # Domain + enum’lar
-│   ├── Interfaces/                  # İnce servis sözleşmeleri
+│   ├── Interfaces/                  # Servis sözleşmeleri
 │   ├── Services/                    # İş kuralları
 │   ├── Pricing/                     # IPricingStrategy uygulamaları
 │   ├── Data/                        # HotelStore (List<T>, DataChanged)
-│   ├── Helpers/                     # SeedData, ListQueryHelper, ActiveRecordRules
-│   └── Program.cs                   # DI-lite bileşim
+│   ├── Helpers/                     # SeedData, ListQueryHelper, UiLabels…
+│   └── Program.cs                   # Bileşim (DI-lite)
 ├── HotelManagementSystem.Tests/     # xUnit iş kuralı testleri
 ├── docs/
-│   ├── screenshots/                 # Ekran görüntüleri + ekran-listesi.md
-│   ├── rapor/                       # Proje_Raporu.md, ekran-aciklamalari.md
+│   ├── screenshots/                 # Ekran görüntüleri (01–14)
+│   ├── rapor/                       # Proje_Raporu.md / Proje_Raporu.docx
 │   ├── TestSenaryolari.md
-│   └── TESLIM.md                    # ZIP / ALMS kontrol listesi
+│   └── TESLIM.md
 └── README.md
 ```
+
+**Kısa açıklama:** `Forms` kullanıcı arayüzü; `Services` iş kuralları; `Models` varlıklar; `Data` bellek içi koleksiyonlar; `docs` rapor ve görseller.
 
 ---
 
@@ -109,14 +119,7 @@ Son çalıştırma özeti: **17 başarılı / 0 başarısız**.
 
 ## Ekran görüntüleri
 
-Güncel arayüz (Türkçe etiketler, modern ana sayfa). Liste: [docs/screenshots/ekran-listesi.md](docs/screenshots/ekran-listesi.md).
-
-Yenilemek için:
-
-```powershell
-dotnet build HotelManagementSystem\HotelManagementSystem.csproj -c Debug
-.\HotelManagementSystem\bin\Debug\net8.0-windows\HotelManagementSystem.exe --capture-screenshots docs\screenshots
-```
+Aşağıdaki görseller README içinde doğrudan görüntülenir.
 
 ### Ana sayfa / navigasyon
 ![Ana sayfa / navigasyon](docs/screenshots/01_ana_sayfa.png)
@@ -139,8 +142,8 @@ dotnet build HotelManagementSystem\HotelManagementSystem.csproj -c Debug
 ### Rezervasyon
 ![Rezervasyon](docs/screenshots/07_rezervasyon.png)
 
-### Check-in / Check-out
-![Check-in / Check-out](docs/screenshots/08_checkin_checkout.png)
+### Giriş / Çıkış
+![Giriş / Çıkış](docs/screenshots/08_checkin_checkout.png)
 
 ### Ödeme
 ![Ödeme](docs/screenshots/09_odeme.png)
@@ -164,12 +167,6 @@ dotnet build HotelManagementSystem\HotelManagementSystem.csproj -c Debug
 
 ## Geliştirici bilgisi
 
-- **Ad Soyad:** [AD SOYAD]
-- **Okul numarası:** [OKUL NO]
+- **Ad Soyad:** Cemile Akduman  
+- **Okul numarası:** 25906019  
 - **Repository:** https://github.com/cemileakduman/25906019_CemileAkduman_HotelManagementSystem
-
----
-
-## Ek kaynaklar
-
-Yok.
