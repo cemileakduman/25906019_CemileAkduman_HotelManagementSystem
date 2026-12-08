@@ -51,4 +51,4 @@ Bu adımda yalnızca `HotelStore`, interface’ler, pricing ve servis katmanı e
 
 ## Adım 6 — Dokümantasyon
 
-Ekran görüntüleri (01–14) README ve `Proje_Raporu.md` içinde gömülü yer tutucu olarak eklendi. PNG dosyaları henüz yoksa kırık görsel beklenen durumdur; görseller toplu alındığında `docs/screenshots/` altına bu adlarla kaydedilip kontrol edilmelidir.
+Ekran görüntüleri **01–14 PNG olarak alındı** ve `docs/screenshots/` altına kaydedildi. README ve `Proje_Raporu.md` içindeki `![...](docs/screenshots/...)` satırları artık bu dosyaları gösterir.
