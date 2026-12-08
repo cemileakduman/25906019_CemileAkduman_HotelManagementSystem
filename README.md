@@ -119,10 +119,10 @@ Son çalıştırma özeti: **17 başarılı / 0 başarısız**.
 
 ## Ekran görüntüleri
 
-### Ana sayfa / navigasyon
-![Ana sayfa / navigasyon](docs/screenshots/01_ana_sayfa.png)
+### Ana sayfa (Dashboard)
+![Ana sayfa / Dashboard](docs/screenshots/01_ana_sayfa.png)
 
-Sekmelerle modüller arası gezinme. Ana sayfada metrik kartları ve günlük özet listeleri.
+Sekmelerle modüller arası gezinme. Dashboard metrikleri (oda, doluluk, müşteri, aktif rezervasyon, bugünkü giriş-çıkış) ve günlük özet listeleri.
 
 ### Oda yönetimi
 ![Oda yönetimi](docs/screenshots/02_oda_yonetimi.png)
@@ -168,11 +168,6 @@ Onaylı rezervasyonlardan giriş; aktif konaklamada ek ücret ve çıkış (oda 
 ![İptal engeli](docs/screenshots/10_iptal_engeli.png)
 
 Giriş yapılmış rezervasyon iptal edilmeye çalışılınca “İptal engeli” uyarısı.
-
-### Dashboard
-![Dashboard](docs/screenshots/11_dashboard.png)
-
-Canlı metrikler: oda sayıları, doluluk, müşteri, aktif rezervasyon, bugünkü giriş-çıkış.
 
 ### Rapor — tarih aralığı rezervasyonları
 ![Rapor tarih aralığı](docs/screenshots/12_rapor_tarih_araligi.png)
