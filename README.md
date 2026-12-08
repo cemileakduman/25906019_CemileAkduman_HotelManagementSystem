@@ -119,49 +119,75 @@ Son çalıştırma özeti: **17 başarılı / 0 başarısız**.
 
 ## Ekran görüntüleri
 
-Aşağıdaki görseller README içinde doğrudan görüntülenir.
-
 ### Ana sayfa / navigasyon
 ![Ana sayfa / navigasyon](docs/screenshots/01_ana_sayfa.png)
+
+Sekmelerle modüller arası gezinme. Ana sayfada metrik kartları ve günlük özet listeleri.
 
 ### Oda yönetimi
 ![Oda yönetimi](docs/screenshots/02_oda_yonetimi.png)
 
+Oda listesi, arama, durum/tür filtresi ve sıralama. Durumlar Türkçe (Müsait, Dolu, Bakımda vb.).
+
 ### Oda türü yönetimi
 ![Oda türü yönetimi](docs/screenshots/03_oda_turu.png)
+
+Oda türü ekleme, güncelleme, silme ile arama/sıralama ekranı (Standart, Deluxe, Suite).
 
 ### Müşteri yönetimi
 ![Müşteri yönetimi](docs/screenshots/04_musteri.png)
 
+Müşteri CRUD; listede özet görünüm (`GetDisplayInfo`); seçili müşteri formu dolu.
+
 ### Müşteri geçmişi
 ![Müşteri geçmişi](docs/screenshots/05_musteri_gecmisi.png)
+
+Seçili müşterinin rezervasyon ve konaklama geçmişi alt grid’de gösterilir.
 
 ### Silme engeli
 ![Silme engeli](docs/screenshots/06_silme_engeli.png)
 
+Aktif rezervasyonlu müşteri silinmeye çalışılınca “Silme engeli” uyarısı.
+
 ### Rezervasyon
 ![Rezervasyon](docs/screenshots/07_rezervasyon.png)
+
+Müşteri seçimi, tarih/konuk, müsait oda, ücret önizleme ve rezervasyon listesi.
 
 ### Giriş / Çıkış
 ![Giriş / Çıkış](docs/screenshots/08_checkin_checkout.png)
 
+Onaylı rezervasyonlardan giriş; aktif konaklamada ek ücret ve çıkış (oda Müsait/Bakımda).
+
 ### Ödeme
 ![Ödeme](docs/screenshots/09_odeme.png)
+
+Ödeme hedefi, tutar/yöntem/tarih; toplam, ödenen, kalan ve durum özeti.
 
 ### İptal engeli
 ![İptal engeli](docs/screenshots/10_iptal_engeli.png)
 
+Giriş yapılmış rezervasyon iptal edilmeye çalışılınca “İptal engeli” uyarısı.
+
 ### Dashboard
 ![Dashboard](docs/screenshots/11_dashboard.png)
+
+Canlı metrikler: oda sayıları, doluluk, müşteri, aktif rezervasyon, bugünkü giriş-çıkış.
 
 ### Rapor — tarih aralığı rezervasyonları
 ![Rapor tarih aralığı](docs/screenshots/12_rapor_tarih_araligi.png)
 
+Seçilen tarih aralığındaki rezervasyon listesi; durumlar Türkçe.
+
 ### Rapor — oda doluluk
 ![Rapor doluluk](docs/screenshots/13_rapor_doluluk.png)
 
+Oda durumuna göre adet ve yüzde oran özeti.
+
 ### Rapor — tür ve gelir
 ![Rapor tür gelir](docs/screenshots/14_rapor_tur_gelir.png)
+
+Oda türüne göre oda/rezervasyon sayısı ve toplam gelir.
 
 ---
 
