@@ -38,14 +38,15 @@ public class CheckInOutControl : UserControl
 
     private void BuildLayout()
     {
-        var split = new SplitContainer
+        var layout = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
-            Orientation = Orientation.Horizontal,
-            SplitterWidth = 6,
-            Panel1MinSize = 140,
-            Panel2MinSize = 180
+            ColumnCount = 1,
+            RowCount = 2,
+            Padding = new Padding(0)
         };
+        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 45f));
+        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 55f));
 
         var topPanel = new Panel { Dock = DockStyle.Fill };
         var topHeader = new Panel { Dock = DockStyle.Top, Height = 64, Padding = new Padding(8) };
@@ -114,15 +115,9 @@ public class CheckInOutControl : UserControl
         bottomPanel.Controls.Add(checkoutPanel);
         bottomPanel.Controls.Add(midHeader);
 
-        split.Panel1.Controls.Add(topPanel);
-        split.Panel2.Controls.Add(bottomPanel);
-
-        Controls.Add(split);
-        HandleCreated += (_, _) =>
-        {
-            if (!split.IsDisposed && split.Height > 200)
-                split.SplitterDistance = Math.Max(split.Panel1MinSize, split.Height / 2 - 20);
-        };
+        layout.Controls.Add(topPanel, 0, 0);
+        layout.Controls.Add(bottomPanel, 0, 1);
+        Controls.Add(layout);
     }
 
     private static void ConfigureGrid(DataGridView grid)
@@ -137,7 +132,7 @@ public class CheckInOutControl : UserControl
         grid.AllowUserToResizeRows = false;
     }
 
-    private void Reload()
+    public void Reload()
     {
         LoadConfirmed();
         LoadActiveStays();

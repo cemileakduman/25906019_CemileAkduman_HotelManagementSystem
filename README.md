@@ -109,7 +109,14 @@ Son çalıştırma özeti: **17 başarılı / 0 başarısız**.
 
 ## Ekran görüntüleri
 
-> Görseller henüz klasöre eklenmemiş olabilir; Markdown’da kırık görsel görünmesi beklenen bir durumdur. Dosyaları `docs/screenshots/` altına aynı adlarla koyduktan sonra kontrol edin. Liste: [docs/screenshots/ekran-listesi.md](docs/screenshots/ekran-listesi.md).
+Güncel arayüz (Türkçe etiketler, modern ana sayfa). Liste: [docs/screenshots/ekran-listesi.md](docs/screenshots/ekran-listesi.md).
+
+Yenilemek için:
+
+```powershell
+dotnet build HotelManagementSystem\HotelManagementSystem.csproj -c Debug
+.\HotelManagementSystem\bin\Debug\net8.0-windows\HotelManagementSystem.exe --capture-screenshots docs\screenshots
+```
 
 ### Ana sayfa / navigasyon
 ![Ana sayfa / navigasyon](docs/screenshots/01_ana_sayfa.png)

@@ -27,11 +27,14 @@ public class MainForm : Form
 
         Text = "Otel Rezervasyon ve Yönetim Sistemi";
         StartPosition = FormStartPosition.CenterScreen;
-        Width = 1100;
-        Height = 720;
-        MinimumSize = new Size(900, 600);
+        Width = 1280;
+        Height = 800;
+        MinimumSize = new Size(1100, 700);
+        WindowState = FormWindowState.Maximized;
 
         _tabs.Dock = DockStyle.Fill;
+        _tabs.Multiline = true;
+        _tabs.SizeMode = TabSizeMode.Normal;
         _tabs.TabPages.Add(CreateTab("Ana Sayfa", new DashboardControl(dashboardService, changeNotifier)));
         _tabs.TabPages.Add(CreateTab("Oda Türleri", new RoomTypeManagementControl(roomService)));
         _tabs.TabPages.Add(CreateTab("Odalar", new RoomManagementControl(roomService)));

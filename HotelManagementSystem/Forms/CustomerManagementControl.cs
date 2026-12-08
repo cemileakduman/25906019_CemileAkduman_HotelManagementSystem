@@ -130,10 +130,30 @@ public class CustomerManagementControl : UserControl
         }).ToList();
     }
 
+    public void SelectCustomerById(int customerId)
+    {
+        for (var i = 0; i < _grid.Rows.Count; i++)
+        {
+            if (Convert.ToInt32(_grid.Rows[i].Cells["MüşteriNo"].Value) != customerId)
+                continue;
+
+            _grid.ClearSelection();
+            _grid.Rows[i].Selected = true;
+            _grid.CurrentCell = _grid.Rows[i].Cells[0];
+            ApplyCustomerSelection(customerId);
+            return;
+        }
+    }
+
     private void OnSelectionChanged()
     {
         if (_grid.CurrentRow?.DataBoundItem is null) return;
         var id = Convert.ToInt32(_grid.CurrentRow.Cells["MüşteriNo"].Value);
+        ApplyCustomerSelection(id);
+    }
+
+    private void ApplyCustomerSelection(int id)
+    {
         var customer = _customerService.GetCustomer(id);
         if (customer is null) return;
 

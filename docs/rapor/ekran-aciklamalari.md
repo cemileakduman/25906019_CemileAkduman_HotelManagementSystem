@@ -13,55 +13,51 @@ Bu adımda ekran görüntüsü yok (depo + servis katmanı; UI yok).
 ## Adım 3
 
 ### 01_ana_sayfa.png — Ana sayfa / navigasyon
-TabControl ile modüller arası gezinme. Dashboard sekmesi canlı metrikleri gösterir.
+Sekmelerle modüller arası gezinme. Ana sayfada metrik kartları ve günlük listeler (Türkçe).
 
 ### 02_oda_yonetimi.png — Oda yönetimi
-Oda listesi, arama, durum/tür filtresi ve sıralama. CRUD işlemleri `IRoomService` üzerinden yapılır.
+Oda listesi, arama, durum/tür filtresi ve sıralama. Durumlar Türkçe (Müsait, Dolu, vb.).
 
 ### 03_oda_turu.png — Oda türü yönetimi
 Oda türü ekleme, güncelleme, silme ve arama/sıralama ekranı.
 
 ### 04_musteri.png — Müşteri yönetimi
-Müşteri CRUD, iletişim doğrulama hatalarının MessageBox ile gösterimi; listede `GetDisplayInfo` kullanımı.
+Müşteri CRUD; listede `GetDisplayInfo` özeti; seçili müşteri formu dolu.
 
 ### 05_musteri_gecmisi.png — Müşteri geçmişi
-Seçili müşterinin rezervasyon ve konaklama geçmişinin alt grid’de gösterilmesi.
+Seçili müşterinin rezervasyon/konaklama geçmişi alt grid’de (ör. Onaylı rezervasyon).
 
 ### 06_silme_engeli.png — Silme engeli
-Aktif rezervasyon/konaklama veya bağlı kayıt nedeniyle silme işleminin servis tarafından reddedilmesi ve kullanıcıya uyarı.
+Aktif rezervasyonlu müşteri silinmeye çalışılınca “Silme engeli” uyarısı.
 
 ## Adım 4
 
-> Görseller bu adımda alınmadı; sonda toplu eklenecek.
-
 ### 07_rezervasyon.png — Rezervasyon
-Müşteri seçimi, tarih/konuk, müsait oda listesi, `CalculatePreview` ile ücret önizlemesi, oluşturma ve iptal.
+Müşteri seçimi, tarih/konuk, müsait oda, ücret önizleme, liste (durum: Onaylı vb.).
 
-### 08_checkin_checkout.png — Check-in / Check-out
-Confirmed rezervasyondan check-in; aktif konaklamada ek ücret ve check-out; oda Available/Maintenance seçimi.
+### 08_checkin_checkout.png — Giriş / Çıkış
+Onaylı rezervasyon listesi, aktif konaklama, ek ücret ve çıkış sonrası oda (Müsait/Bakımda).
 
 ### 09_odeme.png — Ödeme
-Rezervasyon/konaklama hedefi için ödeme kaydı; toplam, ödenen, kalan ve PaymentStatus.
+Ödeme hedefi, tutar/yöntem/tarih; özet satırında toplam / ödenen / kalan / durum.
 
 ### 10_iptal_engeli.png — İptal engeli
-Check-in yapılmış rezervasyonun iptalinin servis tarafından reddedilmesi.
+Giriş yapılmış rezervasyon iptalinde “İptal engeli” uyarısı.
 
 ## Adım 5
 
-> Görseller bu adımda alınmadı; sonda toplu eklenecek.
-
 ### 11_dashboard.png — Dashboard
-Toplam/müsait/dolu oda, müşteri, aktif rezervasyon, bugünkü giriş-çıkış; `IDashboardService` + `IDataChangeNotifier`.
+Toplam/müsait/dolu oda, doluluk, müşteri, aktif rezervasyon, bugünkü giriş-çıkış; alt listeler.
 
 ### 12_rapor_tarih_araligi.png — Tarih aralığı rezervasyonları
-Seçilen tarih aralığında giriş yapan rezervasyonlar; LINQ filtre ve sıralama.
+Seçilen aralıkta rezervasyon listesi; durumlar Türkçe.
 
 ### 13_rapor_doluluk.png — Oda doluluk özeti
-Oda durumuna göre `GroupBy`; adet ve yüzde oran.
+Oda durumuna göre adet ve yüzde.
 
 ### 14_rapor_tur_gelir.png — Tür dağılımı ve gelir
-Oda türüne göre oda/rezervasyon sayısı ve toplam gelir (`GroupBy`).
+Oda türüne göre oda/rezervasyon sayısı ve gelir.
 
 ## Adım 6
 
-Rapor iskeleti: [Proje_Raporu.md](Proje_Raporu.md) §11. README kökünde aynı 01–14 görselleri gömülüdür. PNG’ler sonda toplu eklenecektir.
+PNG dosyaları `docs/screenshots/` altında; README kökünde 01–14 gömülüdür. Rapor iskeleti: [Proje_Raporu.md](Proje_Raporu.md) §11.

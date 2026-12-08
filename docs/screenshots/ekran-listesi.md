@@ -20,7 +20,7 @@ Bu adımda yalnızca `HotelStore`, interface’ler, pricing ve servis katmanı e
 
 | Dosya adı | Ekran / şartname | Beklenen veri/durum | Mesaj |
 |-----------|------------------|---------------------|-------|
-| `01_ana_sayfa.png` | Ana sayfa / navigasyon (2.2 Dashboard yer tutucu) | TabControl: Dashboard, Oda Türleri, Odalar, Müşteriler görünür; Dashboard’da sabit sayı yok | — |
+| `01_ana_sayfa.png` | Ana sayfa / navigasyon (2.2 / 4.6) | Modern kartlar + bugünkü listeler; Türkçe etiketler; teknik metin yok | — |
 | `02_oda_yonetimi.png` | Oda Yönetimi (4.1) | Seed odalar listelenir; arama/filtre alanları görünür; en az bir oda Bakımda (302) | — |
 | `03_oda_turu.png` | Oda Türü Yönetimi (4.1) | Standart, Deluxe, Suite listede | — |
 | `04_musteri.png` | Müşteri Yönetimi (4.2) | Seed müşteriler; arama kutusu; GetDisplayInfo sütunu | — |
@@ -44,11 +44,11 @@ Bu adımda yalnızca `HotelStore`, interface’ler, pricing ve servis katmanı e
 
 | Dosya adı | Ekran / şartname | Beklenen veri/durum | Mesaj |
 |-----------|------------------|---------------------|-------|
-| `11_dashboard.png` | Dashboard (4.6) | Altı metrik koleksiyondan; seed sonrası toplam oda/müşteri/aktif rezervasyon dolu | — |
+| `11_dashboard.png` | Dashboard (4.6) | Metrik kartları + beklenen giriş / aktif konaklama panelleri (01 ile aynı güncel ana sayfa) | — |
 | `12_rapor_tarih_araligi.png` | Rapor 1 (4.6) | Tarih aralığına göre rezervasyon listesi, giriş tarihine sıralı | Geçersiz aralıkta hata MessageBox |
 | `13_rapor_doluluk.png` | Rapor 2 (4.6) | Oda durumuna göre GroupBy; sayı ve oran | — |
 | `14_rapor_tur_gelir.png` | Rapor 3 (4.6) | Oda türüne göre dağılım ve gelir (GroupBy) | — |
 
 ## Adım 6 — Dokümantasyon
 
-Ekran görüntüleri **01–14 PNG olarak alındı** ve `docs/screenshots/` altına kaydedildi. README ve `Proje_Raporu.md` içindeki `![...](docs/screenshots/...)` satırları artık bu dosyaları gösterir.
+Ekran görüntüleri **01–14** Türkçe/modern arayüzle yenilendi (`--capture-screenshots`). README gömülü görselleri gösterir.
